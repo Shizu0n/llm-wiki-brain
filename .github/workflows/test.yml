@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]  # ubuntu-latest (26.04) has no Python 3.9 build
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4  # the Antigravity plugin-bridge test runs a small Node script
+        with:
+          node-version: "22"
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Demo vault lints clean
+        run: python brain.py --root demo-vault lint
+      - name: Demo vault briefing and status
+        run: |
+          python brain.py --root demo-vault status
+          python brain.py --root demo-vault context

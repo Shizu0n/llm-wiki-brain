@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# per-machine state brain.py writes inside a vault
+demo-vault/.brain/machines.json
+demo-vault/.brain/events.jsonl
+demo-vault/.brain/reminder-state.json
+demo-vault/.brain/antigravity-feedback.txt
+demo-vault/.brain/lint-baseline.json
+demo-vault/inbox/processed/
